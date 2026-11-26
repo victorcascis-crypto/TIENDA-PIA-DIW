@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Tiendita Creativa | Hecho a mano con el corazón</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF8F5',
+            sand: '#F2ECE4',
+            terracotta: '#B86B4B',
+            terracottaDark: '#9A5437',
+            sage: '#6E7F6B',
+            charcoal: '#2C2926',
+            muted: '#6E665F',
+            darkBg: '#1C1917',
+            darkCard: '#26221F',
+            darkBorder: '#38322E'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      background-image: radial-gradient(rgba(184, 107, 75, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    html.dark body {
+      background-color: #1C1917;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+    }
+    .product-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+    }
+    .product-card:hover .product-art {
+      transform: scale(1.06);
+    }
+    .product-art {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="font-sans text-charcoal dark:text-[#F5F0EB] antialiased selection:bg-terracotta selection:text-white transition-colors duration-300">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-paper/85 dark:bg-darkBg/85 border-b border-[#E6DFD5] dark:border-darkBorder">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-full bg-terracotta/15 dark:bg-terracotta/25 flex items-center justify-center text-terracotta">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.5 3 4 5.5 4 8a4 4 0 11-8 0c0-2.5 1.5-5 4-8z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v6M9 18h6" />
+          </svg>
+        </span>
+        <span class="font-serif italic text-xl font-semibold tracking-tight">La Tiendita Creativa</span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-muted dark:text-[#B8AFA6]">
+        <a href="#inicio" class="hover:text-terracotta transition-colors">Inicio</a>
+        <a href="#filosofia" class="hover:text-terracotta transition-colors">Filosofía</a>
+        <a href="#catalogo" class="hover:text-terracotta transition-colors">Catálogo</a>
+        <a href="#contacto" class="hover:text-terracotta transition-colors">Contacto</a>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Modo Noche -->
+        <button id="themeToggle" aria-label="Cambiar tema" class="p-2 rounded-full border border-[#E6DFD5] dark:border-darkBorder hover:bg-sand dark:hover:bg-darkCard transition-colors" title="Modo día / noche">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden text-charcoal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Botón Modal Contacto Rápido -->
+        <button id="openModalBtn" class="hidden sm:inline-flex items-center px-3.5 py-1.5 text-xs font-semibold rounded-full border border-terracotta text-terracotta hover:bg-terracotta hover:text-white transition-colors">
+          Pedido especial
+        </button>
+
+        <!-- Carrito -->
+        <button id="openCartBtn" class="relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal dark:bg-terracotta text-white text-xs font-semibold hover:opacity-90 transition-opacity">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Carrito</span>
+          <span id="cartCount" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-terracotta dark:bg-charcoal text-white text-[11px]">0</span>
+        </button>
+
+        <!-- Menú móvil -->
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg border border-[#E6DFD5] dark:border-darkBorder" aria-label="Menú">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-[#E6DFD5] dark:border-darkBorder bg-paper dark:bg-darkBg px-6 py-4 space-y-3 text-sm font-medium">
+      <a href="#inicio" class="block hover:text-terracotta">Inicio</a>
+      <a href="#filosofia" class="block hover:text-terracotta">Filosofía</a>
+      <a href="#catalogo" class="block hover:text-terracotta">Catálogo</a>
+      <a href="#contacto" class="block hover:text-terracotta">Contacto</a>
+      <button id="openModalMobile" class="text-terracotta font-semibold">Hacer pedido especial →</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Bienvenida -->
+    <section id="inicio" class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16 md:pt-20 md:pb-24">
+      <div class="grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sand dark:bg-darkCard border border-[#E6DFD5] dark:border-darkBorder text-xs font-medium text-terracotta">
+            <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+            Emprendimiento estudiantil · Piezas únicas
+          </div>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.12] tracking-tight">
+            Objetos cotidianos creados <span class="italic font-medium text-terracotta">a mano</span> y con calma.
+          </h1>
+          <p class="text-base sm:text-lg text-muted dark:text-[#B8AFA6] max-w-xl leading-relaxed">
+            Libretas encuadernadas artesanalmente, velas aromáticas de cera natural, macetas pintadas pincel a pincel y tote bags ilustradas para acompañar tus espacios.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#catalogo" class="px-6 py-3 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-sm font-semibold transition-colors shadow-sm">
+              Explorar catálogo
+            </a>
+            <a href="#filosofia" class="px-6 py-3 rounded-full border border-[#D8CFC4] dark:border-darkBorder hover:border-terracotta text-sm font-semibold transition-colors">
+              Nuestra historia
+            </a>
+          </div>
+        </div>
+
+        <!-- Composición editorial minimalista -->
+        <div class="md:col-span-5">
+          <div class="relative rounded-3xl bg-sand dark:bg-darkCard border border-[#E6DFD5] dark:border-darkBorder p-8 sm:p-10 shadow-sm">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-paper dark:bg-darkBg p-5 border border-[#E6DFD5] dark:border-darkBorder flex flex-col items-center text-center">
+                <svg class="w-12 h-12 text-terracotta mb-3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="16" y="10" width="32" height="44" rx="4" />
+                  <path d="M22 10v44M28 22h12M28 30h12" stroke-linecap="round" />
+                </svg>
+                <span class="font-serif italic text-sm font-medium">Papelería</span>
+                <span class="text-[11px] text-muted dark:text-[#B8AFA6] mt-0.5">Papel reciclado</span>
+              </div>
+              <div class="rounded-2xl bg-paper dark:bg-darkBg p-5 border border-[#E6DFD5] dark:border-darkBorder flex flex-col items-center text-center translate-y-4">
+                <svg class="w-12 h-12 text-sage mb-3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 26h24l-3 24H23l-3-24z" />
+                  <path d="M32 26v-8M27 18c0-4 5-7 5-7s5 3 5 7" stroke-linecap="round" />
+                </svg>
+                <span class="font-serif italic text-sm font-medium">Decoración</span>
+                <span class="text-[11px] text-muted dark:text-[#B8AFA6] mt-0.5">Aromas botánicos</span>
+              </div>
+              <div class="rounded-2xl bg-paper dark:bg-darkBg p-5 border border-[#E6DFD5] dark:border-darkBorder flex flex-col items-center text-center">
+                <svg class="w-12 h-12 text-charcoal dark:text-[#E6DFD5] mb-3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 24h28l-2 28H20l-2-28z" />
+                  <path d="M24 24v-6a8 8 0 0116 0v6" stroke-linecap="round" />
+                </svg>
+                <span class="font-serif italic text-sm font-medium">Accesorios</span>
+                <span class="text-[11px] text-muted dark:text-[#B8AFA6] mt-0.5">Algodón crudo</span>
+              </div>
+              <div class="rounded-2xl bg-terracotta/10 dark:bg-terracotta/20 p-5 border border-terracotta/25 flex flex-col justify-center items-center text-center translate-y-4">
+                <span class="font-serif italic text-2xl font-bold text-terracotta">100%</span>
+                <span class="text-xs font-medium mt-1">Hecho a mano por estudiantes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filosofía -->
+    <section id="filosofia" class="border-y border-[#E6DFD5] dark:border-darkBorder bg-sand/60 dark:bg-darkCard/50 py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid md:grid-cols-3 gap-8 items-start">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-terracotta font-semibold">Nuestra Filosofía</span>
+            <h2 class="font-serif italic text-3xl font-semibold mt-2">Digitalizando lo hecho a mano</h2>
+          </div>
+          <p class="text-sm sm:text-base text-muted dark:text-[#B8AFA6] leading-relaxed">
+            Nacimos en ferias escolares y bazares locales con una idea sencilla: crear objetos útiles que conserven el trazo humano. Cada libreta, vela y maceta pasa por nuestras manos desde el boceto inicial hasta el empaque final.
+          </p>
+          <div class="grid grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-2xl bg-paper dark:bg-darkBg border border-[#E6DFD5] dark:border-darkBorder">
+              <p class="font-serif italic font-semibold text-base text-terracotta">Producción lenta</p>
+              <p class="text-xs text-muted dark:text-[#B8AFA6] mt-1">Lotes pequeños sin desperdicio industrial.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-paper dark:bg-darkBg border border-[#E6DFD5] dark:border-darkBorder">
+              <p class="font-serif italic font-semibold text-base text-sage">Trato cercano</p>
+              <p class="text-xs text-muted dark:text-[#B8AFA6] mt-1">Personalización directa según tu estilo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo de Productos -->
+    <section id="catalogo" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-terracotta font-semibold">Colección Artesanal</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold mt-1">Catálogo de Productos</h2>
+        </div>
+
+        <!-- Filtros por categoría y buscador -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="inline-flex flex-wrap gap-1.5 p-1 rounded-full bg-sand dark:bg-darkCard border border-[#E6DFD5] dark:border-darkBorder">
+            <button data-category="todos" class="filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-charcoal text-white dark:bg-terracotta transition-colors">Todos</button>
+            <button data-category="decoracion" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-muted dark:text-[#B8AFA6] hover:text-charcoal dark:hover:text-white transition-colors">Decoración</button>
+            <button data-category="papeleria" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-muted dark:text-[#B8AFA6] hover:text-charcoal dark:hover:text-white transition-colors">Papelería</button>
+            <button data-category="accesorios" class="filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-muted dark:text-[#B8AFA6] hover:text-charcoal dark:hover:text-white transition-colors">Accesorios</button>
+          </div>
+
+          <div class="relative">
+            <input id="searchInput" type="text" placeholder="Buscar producto..." class="w-full sm:w-56 pl-9 pr-4 py-2 rounded-full text-xs bg-paper dark:bg-darkCard border border-[#E6DFD5] dark:border-darkBorder focus:outline-none focus:border-terracotta" />
+            <svg class="w-3.5 h-3.5 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid de Productos -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+      <!-- Estado vacío de búsqueda -->
+      <div id="emptySearch" class="hidden text-center py-16">
+        <p class="font-serif italic text-xl text-muted dark:text-[#B8AFA6]">No encontramos piezas que coincidan con tu búsqueda.</p>
+        <button id="resetFiltersBtn" class="mt-4 px-4 py-2 rounded-full text-xs font-semibold border border-terracotta text-terracotta hover:bg-terracotta hover:text-white transition-colors">
+          Ver todos los productos
+        </button>
+      </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+      <div class="rounded-3xl bg-sand/80 dark:bg-darkCard border border-[#E6DFD5] dark:border-darkBorder p-8 sm:p-12 grid md:grid-cols-12 gap-10">
+        <div class="md:col-span-5 space-y-4">
+          <span class="text-xs uppercase tracking-widest text-terracotta font-semibold">Contacto Directo</span>
+          <h2 class="font-serif italic text-3xl font-semibold">¿Buscas algo personalizado?</h2>
+          <p class="text-sm text-muted dark:text-[#B8AFA6] leading-relaxed">
+            Escríbenos para pedidos de eventos escolares, regalos personalizados o dudas sobre entregas locales.
+          </p>
+          <div class="pt-2 space-y-2 text-xs text-muted dark:text-[#B8AFA6]">
+            <p><strong class="text-charcoal dark:text-white">Taller estudiantil:</strong> Entregas en campus y puntos céntricos</p>
+            <p><strong class="text-charcoal dark:text-white">Tiempo de elaboración:</strong> 2 a 4 días hábiles</p>
+          </div>
+        </div>
+
+        <form id="contactForm" class="md:col-span-7 space-y-4" novalidate>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="contactName" class="block text-xs font-semibold mb-1.5">Nombre completo</label>
+              <input id="contactName" type="text" required placeholder="Ej. Sofía Martínez" class="w-full px-4 py-2.5 rounded-xl text-sm bg-paper dark:bg-darkBg border border-[#E6DFD5] dark:border-darkBorder focus:outline-none focus:border-terracotta" />
+              <p id="nameError" class="hidden text-[11px] text-red-600 mt-1">Por favor ingresa tu nombre (mínimo 2 caracteres).</p>
+            </div>
+            <div>
+              <label for="contactEmail" class="block text-xs font-semibold mb-1.5">Correo electrónico</label>
+              <input id="contactEmail" type="email" required placeholder="tu@correo.com" class="w-full px-4 py-2.5 rounded-xl text-sm bg-paper dark:bg-darkBg border border-[#E6DFD5] dark:border-darkBorder focus:outline-none focus:border-terracotta" />
+              <p id="emailError" class="hidden text-[11px] text-red-600 mt-1">Ingresa un correo electrónico válido.</p>
+            </div>
+          </div>
+          <div>
+            <label for="contactMessage" class="block text-xs font-semibold mb-1.5">Mensaje o detalle de pedido</label>
+            <textarea id="contactMessage" rows="3" required placeholder="Cuéntanos qué pieza te interesa o cómo te gustaría personalizarla..." class="w-full px-4 py-2.5 rounded-xl text-sm bg-paper dark:bg-darkBg border border-[#E6DFD5] dark:border-darkBorder focus:outline-none focus:border-terracotta"></textarea>
+            <p id="messageError" class="hidden text-[11px] text-red-600 mt-1">Escribe un mensaje de al menos 10 caracteres.</p>
+          </div>
+          <div class="flex items-center justify-between gap-4 pt-1">
+            <span id="contactSuccess" class="hidden text-xs font-semibold text-sage">✓ Mensaje recibido. Te responderemos muy pronto.</span>
+            <button type="submit" class="ml-auto px-6 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold transition-colors">
+              Enviar mensaje
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#E6DFD5] dark:border-darkBorder bg-paper dark:bg-darkBg py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-muted dark:text-[#B8AFA6]">
+      <div class="text-center sm:text-left">
+        <p class="font-serif italic text-base text-charcoal dark:text-white font-semibold">La Tiendita Creativa</p>
+        <p class="mt-1">Proyecto estudiantil de diseño y comercio artesanal · 2026</p>
+      </div>
+
+      <!-- Contador de visitas localStorage -->
+      <div class="px-3.5 py-1.5 rounded-full bg-sand dark:bg-darkCard border border-[#E6DFD5] dark:border-darkBorder font-medium">
+        Visitas registradas en este navegador: <span id="visitCounter" class="font-bold text-terracotta">1</span>
+      </div>
+
+      <!-- Redes sociales ilustrativas -->
+      <div class="flex items-center gap-4">
+        <a href="#contacto" aria-label="Instagram" class="p-2 rounded-full border border-[#E6DFD5] dark:border-darkBorder hover:border-terracotta hover:text-terracotta transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle>
+          </svg>
+        </a>
+        <a href="#contacto" aria-label="Pinterest" class="p-2 rounded-full border border-[#E6DFD5] dark:border-darkBorder hover:border-terracotta hover:text-terracotta transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M8 20l4-9m-1.5 3.5c.8.8 2 1.2 3.2 1 2-.3 3.3-2.2 3.3-4.3 0-2.5-2-4.2-4.7-4.2-3 0-5.3 2.1-5.3 4.8 0 1.2.4 2.2 1.2 2.8" stroke-linecap="round"></path>
+          </svg>
+        </a>
+        <a href="#contacto" aria-label="TikTok" class="p-2 rounded-full border border-[#E6DFD5] dark:border-darkBorder hover:border-terracotta hover:text-terracotta transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M9 12a4 4 0 104 4V4a5 5 0 005 5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante regresar arriba -->
+  <button id="scrollTopBtn" aria-label="Regresar arriba" class="hidden fixed bottom-6 right-6 z-30 p-3 rounded-full bg-charcoal dark:bg-terracotta text-white shadow-lg hover:scale-105 transition-transform">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Toast de notificación -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-full bg-charcoal dark:bg-[#F5F0EB] text-white dark:text-charcoal text-xs font-semibold shadow-lg flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+      <span id="toastText">Producto agregado al carrito</span>
+    </div>
+  </div>
+
+  <!-- Drawer Lateral del Carrito -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50">
+    <div id="cartBackdrop" class="absolute inset-0 bg-black/40 backdrop-blur-xs"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-paper dark:bg-darkBg border-l border-[#E6DFD5] dark:border-darkBorder p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-[#E6DFD5] dark:border-darkBorder">
+          <h3 class="font-serif italic text-2xl font-semibold">Tu Carrito</h3>
+          <button id="closeCartBtn" class="p-1.5 rounded-full hover:bg-sand dark:hover:bg-darkCard">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="cartItemsContainer" class="mt-6 space-y-4 max-h-[60vh] overflow-y-auto pr-1"></div>
+      </div>
+
+      <div id="cartFooter" class="pt-4 border-t border-[#E6DFD5] dark:border-darkBorder space-y-4">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-muted dark:text-[#B8AFA6]">Total estimado</span>
+          <span id="cartTotal" class="font-serif text-xl font-bold">$0 MXN</span>
+        </div>
+        <button id="checkoutBtn" class="w-full py-3 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold transition-colors">
+          Simular compra
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal Pedido Especial -->
+  <div id="specialModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div id="modalBackdrop" class="absolute inset-0 bg-black/45 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-md rounded-3xl bg-paper dark:bg-darkCard border border-[#E6DFD5] dark:border-darkBorder p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif italic text-2xl font-semibold">Pedido Especial</h3>
+        <button id="closeModalBtn" class="p-1.5 rounded-full hover:bg-sand dark:hover:bg-darkBg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-xs text-muted dark:text-[#B8AFA6] mb-4">Personaliza colores, dedicatorias o aromas para tu pieza artesanal.</p>
+      <form id="modalForm" class="space-y-3">
+        <input id="modalName" type="text" required placeholder="Tu nombre" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-sand/60 dark:bg-darkBg border border-[#E6DFD5] dark:border-darkBorder focus:outline-none focus:border-terracotta" />
+        <select id="modalCategory" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-sand/60 dark:bg-darkBg border border-[#E6DFD5] dark:border-darkBorder focus:outline-none focus:border-terracotta">
+          <option value="Libreta personalizada">Libreta personalizada</option>
+          <option value="Vela con aroma a elección">Vela con aroma a elección</option>
+          <option value="Maceta pintada con diseño">Maceta pintada con diseño</option>
+          <option value="Tote bag ilustrada">Tote bag ilustrada</option>
+        </select>
+        <textarea id="modalNotes" rows="3" required placeholder="Describe colores, iniciales o idea..." class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-sand/60 dark:bg-darkBg border border-[#E6DFD5] dark:border-darkBorder focus:outline-none focus:border-terracotta"></textarea>
+        <button type="submit" class="w-full py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-semibold transition-colors">
+          Solicitar cotización
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Página Simulada "Gracias por tu pedido" -->
+  <div id="thankYouModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-md rounded-3xl bg-paper dark:bg-darkCard border border-[#E6DFD5] dark:border-darkBorder p-8 text-center shadow-2xl space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-full bg-sage/20 text-sage flex items-center justify-center">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <span class="text-[11px] uppercase tracking-widest text-terracotta font-semibold">Orden #<span id="orderNumber">4082</span></span>
+      <h3 class="font-serif italic text-3xl font-semibold">¡Gracias por tu pedido!</h3>
+      <p class="text-sm text-muted dark:text-[#B8AFA6] leading-relaxed">
+        Hemos registrado tu simulación de compra. En un entorno real, nuestro equipo estudiantil prepararía tus piezas artesanales y te contactaría para coordinar la entrega.
+      </p>
+      <div id="orderSummaryBox" class="p-3.5 rounded-2xl bg-sand dark:bg-darkBg text-xs text-left space-y-1"></div>
+      <button id="closeThankYouBtn" class="w-full py-3 rounded-full bg-charcoal dark:bg-terracotta text-white text-xs font-semibold hover:opacity-90 transition-opacity">
+        Volver a la tienda
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Catálogo de productos artesanales
+    const products = [
+      {
+        id: 1,
+        name: 'Libreta Botánica Cosida',
+        category: 'papeleria',
+        categoryLabel: 'Papelería',
+        price: 145,
+        desc: '80 hojas de papel reciclado color marfil con portada ilustrada a mano.',
+        svg: `<svg class="w-20 h-20 text-terracotta product-art" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="20" y="12" width="40" height="56" rx="4" fill="currentColor" fill-opacity="0.08"/>
+                <path d="M27 12v56M36 30c4-4 10-4 14 0M36 38c4-4 10-4 14 0M43 44v10" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        id: 2,
+        name: 'Vela Cera de Soya & Canela',
+        category: 'decoracion',
+        categoryLabel: 'Decoración',
+        price: 180,
+        desc: 'Vertida a mano en vaso reutilizable con notas cálidas de vainilla y canela.',
+        svg: `<svg class="w-20 h-20 text-sage product-art" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="24" y="32" width="32" height="32" rx="4" fill="currentColor" fill-opacity="0.1"/>
+                <path d="M40 32v-8M40 13c3 4 5 6.5 5 9a5 5 0 01-10 0c0-2.5 2-5 5-9z" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        id: 3,
+        name: 'Maceta Terracota Minimal',
+        category: 'decoracion',
+        categoryLabel: 'Decoración',
+        price: 165,
+        desc: 'Barro pintado a pincel con trazos orgánicos y sellado impermeable.',
+        svg: `<svg class="w-20 h-20 text-terracotta product-art" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M22 32h36l-4 32H26l-4-32z" fill="currentColor" fill-opacity="0.1"/>
+                <path d="M19 26h42v6H19zM34 26c0-6-6-10-10-10M46 26c0-7 6-12 11-12" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        id: 4,
+        name: 'Tote Bag Lienzo Crudo',
+        category: 'accesorios',
+        categoryLabel: 'Accesorios',
+        price: 210,
+        desc: 'Manta de algodón resistente estampada artesanalmente con tinta ecológica.',
+        svg: `<svg class="w-20 h-20 text-charcoal dark:text-[#E6DFD5] product-art" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M22 30h36l-3 36H25l-3-36z" fill="currentColor" fill-opacity="0.07"/>
+                <path d="M30 30v-8a10 10 0 0120 0v8M35 46l5 5 8-9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>`
+      },
+      {
+        id: 5,
+        name: 'Set Separadores Acuarela',
+        category: 'papeleria',
+        categoryLabel: 'Papelería',
+        price: 75,
+        desc: 'Pack de 4 marcapáginas en papel algodón 300g pintados uno a uno.',
+        svg: `<svg class="w-20 h-20 text-sage product-art" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="24" y="16" width="16" height="48" rx="3" transform="rotate(-6 24 16)" fill="currentColor" fill-opacity="0.1"/>
+                <rect x="40" y="16" width="16" height="48" rx="3" transform="rotate(6 40 16)" fill="currentColor" fill-opacity="0.06"/>
+              </svg>`
+      },
+      {
+        id: 6,
+        name: 'Estuche Bordado a Mano',
+        category: 'accesorios',
+        categoryLabel: 'Accesorios',
+        price: 155,
+        desc: 'Ideal para plumas o pinceles, confeccionado en lino con detalle floral.',
+        svg: `<svg class="w-20 h-20 text-terracotta product-art" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="16" y="28" width="48" height="26" rx="6" fill="currentColor" fill-opacity="0.1"/>
+                <path d="M16 36h48M54 36v5" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        id: 7,
+        name: 'Portavelas Cerámica Fría',
+        category: 'decoracion',
+        categoryLabel: 'Decoración',
+        price: 120,
+        desc: 'Base moldeada manualmente con acabado mate piedra en tono arena.',
+        svg: `<svg class="w-20 h-20 text-charcoal dark:text-[#E6DFD5] product-art" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.8">
+                <ellipse cx="40" cy="54" rx="18" ry="6" fill="currentColor" fill-opacity="0.1"/>
+                <path d="M28 42h24v12H28zM40 30c2 3 3 5 3 7a3 3 0 01-6 0c0-2 1-4 3-7z"/>
+              </svg>`
+      },
+      {
+        id: 8,
+        name: 'Planner Semanal Artesanal',
+        category: 'papeleria',
+        categoryLabel: 'Papelería',
+        price: 130,
+        desc: 'Bloc desprendible de 50 hojas para organizar tus proyectos y clases.',
+        svg: `<svg class="w-20 h-20 text-sage product-art" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="18" y="18" width="44" height="44" rx="4" fill="currentColor" fill-opacity="0.08"/>
+                <path d="M18 28h44M28 36h10M28 44h24M28 52h18" stroke-linecap="round"/>
+              </svg>`
+      }
+    ];
+
+    let cart = [];
+    let currentCategory = 'todos';
+    let searchQuery = '';
+
+    // Elementos DOM
+    const productGrid = document.getElementById('productGrid');
+    const emptySearch = document.getElementById('emptySearch');
+    const searchInput = document.getElementById('searchInput');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cartCount = document.getElementById('cartCount');
+    const cartItemsContainer = document.getElementById('cartItemsContainer');
+    const cartTotal = document.getElementById('cartTotal');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+
+    // Contador de visitas en localStorage
+    const visits = (parseInt(localStorage.getItem('tiendita_visits') || '0', 10) + 1);
+    localStorage.setItem('tiendita_visits', visits.toString());
+    document.getElementById('visitCounter').textContent = visits;
+
+    // Modo Noche persistente
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('tiendita_theme') === 'dark') {
+      htmlEl.classList.add('dark');
+    }
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('tiendita_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Toast helper
+    let toastTimer;
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
+    }
+
+    // Renderizado de productos
+    function renderProducts() {
+      const filtered = products.filter(p => {
+        const matchesCat = currentCategory === 'todos' || p.category === currentCategory;
+        const matchesQuery = p.name.toLowerCase().includes(searchQuery) || p.desc.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        productGrid.innerHTML = '';
+        emptySearch.classList.remove('hidden');
+        return;
+      }
+
+      emptySearch.classList.add('hidden');
+      productGrid.innerHTML = filtered.map(product => `
+        <article class="product-card rounded-2xl bg-paper dark:bg-darkCard border border-[#E6DFD5] dark:border-darkBorder overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md">
+          <div>
+            <div class="h-44 bg-sand/70 dark:bg-darkBg/80 flex items-center justify-center relative border-b border-[#E6DFD5] dark:border-darkBorder">
+              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-paper/90 dark:bg-darkCard text-muted dark:text-[#B8AFA6] border border-[#E6DFD5] dark:border-darkBorder">
+                ${product.categoryLabel}
+              </span>
+              ${product.svg}
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-lg font-semibold leading-snug">${product.name}</h3>
+              <p class="text-xs text-muted dark:text-[#B8AFA6] mt-1.5 leading-relaxed">${product.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between">
+            <span class="font-semibold text-sm">$${product.price} MXN</span>
+            <button onclick="addToCart(${product.id})" class="px-3.5 py-1.5 rounded-full bg-charcoal dark:bg-terracotta hover:bg-terracotta dark:hover:bg-terracottaDark text-white text-xs font-semibold transition-colors">
+              + Agregar
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filtros
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-charcoal', 'text-white', 'dark:bg-terracotta');
+          b.classList.add('text-muted', 'dark:text-[#B8AFA6]');
+        });
+        btn.classList.add('bg-charcoal', 'text-white', 'dark:bg-terracotta');
+        btn.classList.remove('text-muted', 'dark:text-[#B8AFA6]');
+        currentCategory = btn.dataset.category;
+        renderProducts();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      currentCategory = 'todos';
+      filterBtns[0].click();
+    });
+
+    // Lógica de Carrito en Memoria
+    window.addToCart = function(id) {
+      const item = products.find(p => p.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`"${item.name}" agregado al carrito`);
+    };
+
+    window.changeQty = function(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    };
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      cartCount.textContent = totalItems;
+      cartTotal.textContent = `$${totalPrice} MXN`;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="text-center py-12 text-muted dark:text-[#B8AFA6]">
+            <p class="font-serif italic text-lg">Tu carrito está vacío</p>
+            <p class="text-xs mt-1">Explora el catálogo y agrega piezas artesanales.</p>
+          </div>
+        `;
+        document.getElementById('checkoutBtn').disabled = true;
+        document.getElementById('checkoutBtn').classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        document.getElementById('checkoutBtn').disabled = false;
+        document.getElementById('checkoutBtn').classList.remove('opacity-50', 'cursor-not-allowed');
+        cartItemsContainer.innerHTML = cart.map(item => `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-sand/60 dark:bg-darkCard border border-[#E6DFD5] dark:border-darkBorder">
+            <div>
+              <h4 class="font-serif text-sm font-semibold">${item.name}</h4>
+              <p class="text-xs text-muted dark:text-[#B8AFA6]">$${item.price} MXN c/u</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded-full border border-[#D8CFC4] dark:border-darkBorder text-xs font-bold hover:border-terracotta">-</button>
+              <span class="text-xs font-semibold w-4 text-center">${item.qty}</span>
+              <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded-full border border-[#D8CFC4] dark:border-darkBorder text-xs font-bold hover:border-terracotta">+</button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Drawer Carrito & Modales
+    const cartDrawer = document.getElementById('cartDrawer');
+    document.getElementById('openCartBtn').addEventListener('click', () => cartDrawer.classList.remove('hidden'));
+    document.getElementById('closeCartBtn').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+    document.getElementById('cartBackdrop').addEventListener('click', () => cartDrawer.classList.add('hidden'));
+
+    const specialModal = document.getElementById('specialModal');
+    document.getElementById('openModalBtn').addEventListener('click', () => specialModal.classList.remove('hidden'));
+    document.getElementById('openModalMobile').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.add('hidden');
+      specialModal.classList.remove('hidden');
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => specialModal.classList.add('hidden'));
+    document.getElementById('modalBackdrop').addEventListener('click', () => specialModal.classList.add('hidden'));
+
+    document.getElementById('modalForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      specialModal.classList.add('hidden');
+      e.target.reset();
+      showToast('Solicitud de pedido especial enviada');
+    });
+
+    // Simulación página "Gracias por tu pedido"
+    const thankYouModal = document.getElementById('thankYouModal');
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (cart.length === 0) return;
+      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      document.getElementById('orderNumber').textContent = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('orderSummaryBox').innerHTML =
+        cart.map(i => `<div class="flex justify-between"><span>${i.qty}x ${i.name}</span><span>$${i.price * i.qty}</span></div>`).join('') +
+        `<div class="border-t border-[#E6DFD5] dark:border-darkBorder pt-1.5 mt-1.5 font-bold flex justify-between"><span>Total</span><span>$${total} MXN</span></div>`;
+
+      cart = [];
+      updateCartUI();
+      cartDrawer.classList.add('hidden');
+      thankYouModal.classList.remove('hidden');
+    });
+
+    document.getElementById('closeThankYouBtn').addEventListener('click', () => {
+      thankYouModal.classList.add('hidden');
+    });
+
+    // Validación de formulario de contacto
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const msg = document.getElementById('contactMessage').value.trim();
+
+      const validName = name.length >= 2;
+      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const validMsg = msg.length >= 10;
+
+      document.getElementById('nameError').classList.toggle('hidden', validName);
+      document.getElementById('emailError').classList.toggle('hidden', validEmail);
+      document.getElementById('messageError').classList.toggle('hidden', validMsg);
+
+      if (validName && validEmail && validMsg) {
+        document.getElementById('contactSuccess').classList.remove('hidden');
+        e.target.reset();
+        showToast('Mensaje de contacto enviado');
+        setTimeout(() => document.getElementById('contactSuccess').classList.add('hidden'), 4000);
+      }
+    });
+
+    // Menú móvil y botón regresar arriba
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 350) {
+        scrollTopBtn.classList.remove('hidden');
+      } else {
+        scrollTopBtn.classList.add('hidden');
+      }
+    });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Inicializar
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
